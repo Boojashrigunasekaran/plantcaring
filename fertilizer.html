@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fertilizer Care | PlantCare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* 🌿 Global Styles */
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #f6faf6;
+      color: #2f5132;
+      /* leave space for fixed navbar */
+      padding-top: 76px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(180deg,#3b863b,#2f6f2f);
+      /* reduced horizontal padding to push content slightly left */
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      box-shadow: 0 6px 18px rgba(45, 88, 45, 0.12);
+    }
+
+    .navbar .logo { font-size: 1.4rem; font-weight: 700; color: #fff; margin-left: 4px; }
+
+  .nav-links { list-style: none; display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; }
+
+  /* make nav items compact and prevent wrapping */
+  .nav-links li a { color: #fff; text-decoration: none; font-weight: 600; padding: 6px 6px; border-radius: 8px; white-space: nowrap; }
+
+  .nav-links li a:hover { background: rgba(255,255,255,0.06); }
+
+  /* Nav toggle (mobile) */
+  .nav-toggle { display: none; background: transparent; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; padding: 6px 8px; }
+
+  /* Make login/download match other links (no strong button background) */
+  .nav-links .btn { background: transparent; padding: 6px 6px; border-radius: 8px; font-weight: 600; border: 1px solid transparent; }
+  .nav-links .btn:hover { background: rgba(255,255,255,0.06); }
+  .nav-links .btn:focus { outline: 3px solid rgba(255,255,255,0.12); outline-offset: 2px; }
+
+  /* style Download as an accent button only (leave other links unchanged) */
+  #downloadBtn {
+    margin-left: 8px;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: #3b863b; /* brand green button */
+    color: #fff; /* white text for contrast */
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(47,122,74,0.12);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+  #downloadBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(47,122,74,0.16);
+    background: #256a3e; /* slightly darker on hover */
+  }
+  #downloadBtn:focus {
+    outline: 3px solid rgba(47,122,74,0.18);
+    outline-offset: 2px;
+  }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: block; }
+      .nav-links { display: none; width: 100%; }
+      .nav-links.show { display: flex; flex-direction: column; gap: 8px; background-color: #2e7d32; padding: 12px 16px; margin-top: 8px; border-radius: 8px; }
+      .nav-links li a { color: #fff; }
+      /* reduce card padding on small screens */
+      .fertilizer-card { padding: 22px; }
+    }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fertilizer Care | PlantCare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* � Global Styles */
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #f6faf6;
+      color: #2f5132;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+  .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #3b863b;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .navbar .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  flex-wrap: wrap; /* allows items to move to next line if needed */
+  overflow: visible; /* ensures nothing gets hidden */
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap; /* allows wrapping when space is limited */
+  gap: 10px;
+  list-style: none;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    background-color: #2e7d32; /* same as navbar background */
+    padding: 10px 0;
+  }
+}
+
+
+    
+    /* �🌾 Fertilizer Section */
+    .fertilizer-section {
+      display: flex;
+      justify-content: center;
+      padding: 60px 20px;
+      background: #f6faf6;
+    }
+
+    .fertilizer-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 40px 50px;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      transition: 0.3s ease;
+    }
+
+    .fertilizer-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .fertilizer-card h2 {
+      color: #2f7a4a;
+      border-left: 5px solid #2f7a4a;
+      padding-left: 10px;
+      margin-bottom: 15px;
+    }
+
+    .fertilizer-card p {
+      color: #4b5563;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      color: #2f7a4a;
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #2f7a4a;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f1f9f3;
+    }
+
+    tr:hover {
+      background-color: #e1f3e4;
+      transition: background 0.3s ease;
+    }
+
+    /* Inputs & Selects */
+    select, input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px;
+      border: 1px solid #b7d3b9;
+      border-radius: 10px;
+      background-color: #fbfdfb;
+      font-size: 15px;
+      transition: border-color 0.3s;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: #2f7a4a;
+      background-color: #f0fdf3;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #calcBtn {
+      background: #2f7a4a;
+      color: white;
+    }
+
+    #calcBtn:hover {
+      background: #256a3e;
+    }
+
+    .reset {
+      background: #e0e7e1;
+      color: #374151;
+    }
+
+    .reset:hover {
+      background: #cbd8cd;
+    }
+
+    /* Print button (uses same sizing as other buttons) */
+    #printBtn {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      background:#e0e7e1;
+      color:  #374151;
+      border: 1px solid #cfe7cf;
+    }
+    #printBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+    #printBtn:hover:enabled { background: #f0fff0; transform: translateY(-1px); }
+
+    /* Result Box */
+    .result {
+      margin-top: 25px;
+      background: #f5f1f1;
+      border-left: 5px solid #49be74;
+      padding: 15px 20px;
+      border-radius: 12px;
+      color: #3a7f40;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(8px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+
+    /* 🌼 Footer */
+    footer {
+      background-color: #2f7a4a;
+      color: #fff;
+      text-align: center;
+      padding: 20px 15px;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: #d4f5d7;
+      margin: 0 8px;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .fertilizer-card {
+        padding: 25px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+   <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🌿 PlantCare</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="schedular.html">Scheduler</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="fertilizer.html">Fertilizer</a></li>
+        <li><a href="login.html" class="btn " id="loginBtn">Login</a></li>
+        <li><a href="download.html" class="btn" id="downloadBtn">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+
+
+  <!-- 🌾 Fertilizer Section -->
+  <section id="fertilizer" class="fertilizer-section">
+    <div class="fertilizer-card">
+      <h2>🌱 Fertilizer Guide</h2>
+      <p>Learn about fertilizer types, ideal N-P-K ratios, and calculate how much fertilizer your plants need.</p>
+
+      <h3>Common N-P-K Recommendations</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Plant Type</th>
+            <th>Recommended N-P-K</th>
+            <th>When to Apply</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Leafy greens</td><td>5-5-5</td><td>Every 2–4 weeks</td></tr>
+          <tr><td>Flowering plants</td><td>5-10-5</td><td>During bloom</td></tr>
+          <tr><td>Fruits & Vegetables</td><td>8-10-10</td><td>Vegetative + Fruiting stage</td></tr>
+          <tr><td>Houseplants</td><td>3-1-2</td><td>Monthly (growing season)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="calculator">
+        <h3>🧮 Fertilizer Calculator</h3>
+        <label for="plantType">Plant Type:</label>
+        <select id="plantType">
+          <option value="leafy">Leafy greens</option>
+          <option value="flower">Flowering plants</option>
+          <option value="fruit">Fruits & Vegetables</option>
+          <option value="house">Houseplants</option>
+          <option value="custom">Custom (enter N-P-K)</option>
+        </select>
+
+        <div id="customNPK" class="hidden">
+          <label>N-P-K (comma separated)</label>
+          <input id="npkInput" placeholder="e.g. 5,10,5">
+        </div>
+
+        <label>Pot Size (cm):</label>
+        <input id="potSize" placeholder="e.g. 20">
+
+        <label>Application Type:</label>
+        <select id="appType">
+          <option value="topdress">Top-dress (solid)</option>
+          <option value="drench">Liquid drench</option>
+        </select>
+
+        <div class="btn-group">
+          <button id="calcBtn">Calculate</button>
+          <button id="resetBtn" class="reset">Reset</button>
+          <button id="printBtn" disabled>Print</button>
+        </div>
+
+        <div id="calcResult" class="result hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🌼 Footer -->
+  <footer>
+    <p>© 2025 PlantCare. All rights reserved.</p>
+    <p>
+      <a href="#privacy">Privacy Policy</a> |
+      <a href="#terms">Terms</a> |
+      <a href="#contact">Contact</a>
+    </p>
+  </footer>
+
+  <script>
+    // 🌿 Fertilizer Calculator Logic
+    const rec = {
+      leafy: '5-5-5',
+      flower: '5-10-5',
+      fruit: '8-10-10',
+      house: '3-1-2'
+    };
+
+    const plantType = document.getElementById('plantType');
+    const customNPK = document.getElementById('customNPK');
+    const npkInput = document.getElementById('npkInput');
+    const potSize = document.getElementById('potSize');
+    const appType = document.getElementById('appType');
+    const calcBtn = document.getElementById('calcBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const calcResult = document.getElementById('calcResult');
+
+    plantType.addEventListener('change', () => {
+      customNPK.classList.toggle('hidden', plantType.value !== 'custom');
+    });
+
+    calcBtn.addEventListener('click', () => {
+      const type = plantType.value;
+      const npk = type === 'custom' ? npkInput.value.trim() : rec[type];
+      const pot = parseFloat(potSize.value);
+      const app = appType.value;
+
+      if (!pot || pot <= 0) {
+        calcResult.classList.remove('hidden');
+        calcResult.innerHTML = '⚠️ Please enter a valid pot size.';
+        return;
+      }
+
+      const depth = 15;
+      const radius = pot / 2;
+      const volume = Math.PI * radius * radius * depth / 1000; // cm³ → L
+
+      const grams = (volume / 10 * 10).toFixed(1);
+      const ml = (volume * 5).toFixed(1);
+
+      let msg = `<strong>Recommended N-P-K:</strong> ${npk}<br>`;
+      msg += `<strong>Pot Volume:</strong> ${volume.toFixed(1)} L<br>`;
+
+      if (app === 'topdress') {
+        msg += `Apply <strong>${grams} g</strong> of solid fertilizer as top-dress and water it in.`;
+      } else {
+        msg += `Use <strong>${ml} mL</strong> of liquid fertilizer in ${Math.round(volume)} L water.`;
+      }
+
+      msg += `<br><em>Start with half strength for young plants.</em>`;
+      calcResult.innerHTML = msg;
+      calcResult.classList.remove('hidden');
+      // enable print button now that a result exists
+      if (printBtn) printBtn.disabled = false;
+    });
+
+    resetBtn.addEventListener('click', () => {
+      potSize.value = '';
+      npkInput.value = '';
+      plantType.value = 'leafy';
+      calcResult.classList.add('hidden');
+      // disable print until a new result is calculated
+      if (printBtn) printBtn.disabled = true;
+    });
+
+    // Print result: opens a new window with the result content and prints it
+    const printBtn = document.getElementById('printBtn');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => {
+        const content = calcResult.innerHTML;
+        const win = window.open('', '_blank', 'width=800,height=600');
+        if (!win) {
+          alert('Unable to open print window (popup blocked).');
+          return;
+        }
+        win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Print - Fertilizer Result</title><style>body{font-family: Poppins, sans-serif;padding:20px;color:#2f5132} .result{background:#e8f9e9;border-left:5px solid #2f7a4a;padding:15px 20px;border-radius:8px}</style></head><body><h2>Fertilizer Calculator Result</h2><div class="result">${content}</div></body></html>`);
+        win.document.close();
+        // give browser a moment to render, then print
+        win.focus();
+        setTimeout(() => {
+          win.print();
+          // optional: close after printing
+          // win.close();
+        }, 300);
+      });
+    }
+  </script>
+</body>
+</html>
